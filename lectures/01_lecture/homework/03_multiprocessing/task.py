@@ -71,6 +71,19 @@ def compute_parallel_pool(numbers: list[int], processes: int = 4) -> list[int]:
         - Результаты в порядке numbers
     """
     # TODO: реализуйте
+    import sys
+    import os
+    
+    if "task" in sys.modules:
+        sys.modules["task"].heavy_compute = heavy_compute
+        sys.modules["task"].is_prime = is_prime
+    
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    if current_dir in sys.path:
+        sys.path.remove(current_dir)
+    sys.path.insert(0, current_dir)
+
+
     with Pool(processes) as pool:
         result = pool.map(heavy_compute, numbers)
     return result
